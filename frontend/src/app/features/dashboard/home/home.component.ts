@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, HostListener, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -9,6 +9,11 @@ import { RouterLink } from '@angular/router';
 })
 export class HomeComponent {
   protected readonly appName = signal('HabitFlow');
+  protected readonly cursorX = signal(0);
+  protected readonly cursorY = signal(0);
+  protected readonly cursorActive = signal(false);
+  protected readonly cursorPressed = signal(false);
+  protected readonly cursorMode = signal<'idle' | 'link' | 'card'>('idle');
 
   protected readonly consistencyStats = signal([
     {
@@ -109,4 +114,66 @@ export class HomeComponent {
       badge: '45 Day Reading Streak'
     }
   ]);
+
+
+  protected readonly appInfo = signal([
+    {
+      totalUsers: '',
+      activeUsers: '50K+',
+      successStories: '5K+'
+    },
+    {
+      userRating: '',
+      activeStreaks: '2K+',
+      goalsAchieved: '3K+'
+    },
+    {
+      habitsTracked: '',
+      milestones: '20K+',
+      transformations: '1K+'
+    }
+  ]);
+
+  @HostListener('document:pointermove', ['$event'])
+  protected onPointerMove(event: PointerEvent): void {
+    if (event.pointerType !== 'mouse') {
+      return;
+    }
+
+    this.cursorX.set(event.clientX);
+    this.cursorY.set(event.clientY);
+    this.cursorActive.set(true);
+    this.cursorMode.set(this.resolveCursorMode(event.target));
+  }
+
+  @HostListener('document:pointerdown')
+  protected onPointerDown(): void {
+    this.cursorPressed.set(true);
+  }
+
+  @HostListener('document:pointerup')
+  protected onPointerUp(): void {
+    this.cursorPressed.set(false);
+  }
+
+  @HostListener('document:pointerleave')
+  protected onPointerLeave(): void {
+    this.cursorActive.set(false);
+  }
+
+  private resolveCursorMode(target: EventTarget | null): 'idle' | 'link' | 'card' {
+    if (!(target instanceof Element)) {
+      return 'idle';
+    }
+
+    if (target.closest('a, button, .cta-button, .primary-action, .testimonial-cta')) {
+      return 'link';
+    }
+
+    if (target.closest('.testimonial-card, .step-card, .cta-stat, .dashboard-preview, .feature-showcase')) {
+      return 'card';
+    }
+
+    return 'idle';
+  }
 }

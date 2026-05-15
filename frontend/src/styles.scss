@@ -1,1 +1,188 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global interaction layer for the HabitFlow marketing experience. */
+html {
+  scroll-behavior: smooth;
+}
+
+.interaction-layer {
+  --cursor-x: 50vw;
+  --cursor-y: 50vh;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.interaction-layer::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at var(--cursor-x) var(--cursor-y), rgb(139 92 246 / 12%), transparent 19rem);
+}
+
+.interaction-layer.is-active {
+  opacity: 1;
+}
+
+.cursor-orb,
+.cursor-ring {
+  position: fixed;
+  left: var(--cursor-x);
+  top: var(--cursor-y);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.22s ease, height 0.22s ease, opacity 0.22s ease, border-color 0.22s ease;
+}
+
+.cursor-orb {
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, #8b5cf6, #ff8a1c);
+  box-shadow: 0 0 22px rgb(139 92 246 / 45%);
+}
+
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgb(139 92 246 / 32%);
+  backdrop-filter: blur(2px);
+}
+
+.interaction-layer.is-link .cursor-ring {
+  width: 64px;
+  height: 64px;
+  border-color: rgb(255 138 28 / 48%);
+}
+
+.interaction-layer.is-card .cursor-ring {
+  width: 78px;
+  height: 78px;
+  border-color: rgb(139 92 246 / 42%);
+}
+
+.interaction-layer.is-pressed .cursor-orb {
+  width: 7px;
+  height: 7px;
+}
+
+app-home .primary-action,
+app-home .cta-button,
+app-home .testimonial-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+app-home .site-header nav a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b5cf6, #ff8a1c);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+
+app-home .site-header nav a:hover::before {
+  transform: scaleX(1);
+}
+
+app-home .primary-action::after,
+app-home .cta-button::after,
+app-home .testimonial-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 34%) 45%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+}
+
+app-home .primary-action:hover,
+app-home .cta-button:hover,
+app-home .testimonial-cta:hover {
+  filter: saturate(1.08);
+  transform: translateY(-2px);
+}
+
+app-home .primary-action:hover::after,
+app-home .cta-button:hover::after,
+app-home .testimonial-cta:hover::after {
+  transform: translateX(120%);
+}
+
+@keyframes habitFloatVisual {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 12px));
+  }
+}
+
+@keyframes habitRevealUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes habitDrawWave {
+  from {
+    stroke-dashoffset: 150;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  app-home .hero,
+  app-home .steps-section,
+  app-home .feature-showcase,
+  app-home .testimonials-section,
+  app-home .cta-section,
+  app-home .consistency-strip,
+  app-home .step-card,
+  app-home .testimonial-card,
+  app-home .cta-stat {
+    animation: habitRevealUp both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+
+@media (pointer: fine) {
+  app-home,
+  app-home a,
+  app-home button {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .interaction-layer {
+    display: none;
+  }
+}
