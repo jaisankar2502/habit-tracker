@@ -1,0 +1,40 @@
+<main class="auth-page">
+  <section class="auth-shell" aria-labelledby="register-title">
+    <figure class="auth-art" aria-hidden="true">
+      <img src="/assets/images/login-habit-routine.png" alt="" loading="eager" />
+    </figure>
+
+    <div class="auth-panel">
+      <a class="brand" routerLink="/" aria-label="HabitFlow home">
+        <span class="brand-mark">HF</span>
+        <span>HabitFlow</span>
+      </a>
+
+      <header>
+        <h1 id="register-title">Create your account</h1>
+        <p>Start tracking your habits with a focused, simple workspace.</p>
+      </header>
+
+      <form class="auth-form">
+        <label>
+          <span>Name</span>
+          <input type="text" placeholder="Enter your name" autocomplete="name" />
+        </label>
+
+        <label>
+          <span>Email</span>
+          <input type="email" placeholder="Enter your email" autocomplete="email" />
+        </label>
+
+        <label>
+          <span>Password</span>
+          <input type="password" placeholder="Create a password" autocomplete="new-password" />
+        </label>
+
+        <button class="primary-action" type="button">Create Account</button>
+      </form>
+
+      <p class="signup-link">Already have an account? <a routerLink="/login">Login</a></p>
+    </div>
+  </section>
+</main>

@@ -401,9 +401,9 @@ footer p {
 .testimonials-section article:hover,
 .cta-stat:hover,
 .dashboard-preview:hover {
-  transform: translateY(-6px);
-  border-color: rgb(139 92 246 / 20%);
-  box-shadow: 0 30px 90px rgb(116 104 255 / 15%);
+  transform: translateY(-2px);
+  border-color: rgb(139 92 246 / 16%);
+  box-shadow: 0 18px 46px rgb(116 104 255 / 10%);
 }
 
 .steps-flow h3 {
@@ -449,7 +449,7 @@ footer p {
 }
 
 .step-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-2px);
 }
 
 .step-copy {
@@ -568,12 +568,35 @@ footer p {
   filter: drop-shadow(0 18px 24px rgb(116 104 255 / 12%));
 }
 
-.step-arrow img {
+.step-arrow {
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.step-arrow svg {
   display: block;
-  width: 150px;
+  width: 168px;
   max-width: none;
-  height: auto;
-  margin: 76px auto 0;
+  height: 84px;
+  margin-top: 68px;
+  overflow: visible;
+}
+
+.step-arrow path {
+  fill: none;
+  stroke: #9f7aea;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.step-arrow-curve {
+  stroke-width: 2;
+  stroke-dasharray: 7 8;
+}
+
+.step-arrow-head {
+  stroke-width: 2.25;
 }
 
 .feature-showcase {
@@ -803,12 +826,12 @@ footer p {
   }
 
   &:hover {
-    transform: translateY(-8px);
+    transform: translateY(-2px);
     box-shadow:
       0 4px 16px rgb(0 0 0 / 6%),
-      0 20px 48px rgb(116 104 255 / 16%),
+      0 12px 28px rgb(116 104 255 / 10%),
       inset 0 1px 0 rgb(255 255 255 / 80%);
-    border-color: rgb(116 104 255 / 25%);
+    border-color: rgb(116 104 255 / 18%);
   }
 }
 
@@ -944,8 +967,8 @@ footer p {
   }
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 40px rgb(236 79 154 / 28%);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px rgb(236 79 154 / 18%);
 
     .cta-rocket {
       transform: translateY(-4px) rotate(-8deg);

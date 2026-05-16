@@ -26,7 +26,7 @@
   </nav>
 
   <div class="header-actions">
-    <a class="primary-action small" routerLink="/register">Get Started</a>
+    <a class="primary-action small" routerLink="/login">Get Started</a>
   </div>
 </header>
 
@@ -117,14 +117,17 @@
         </article>
         @if (!$last) {
           <div class="step-arrow" aria-hidden="true">
-            <img src="assets/images/step-arrow.webp" alt="" />
+            <svg viewBox="0 0 168 84" focusable="false">
+              <path class="step-arrow-curve" d="M10 68 C42 14 105 8 150 56" />
+              <path class="step-arrow-head" d="M136 56 L150 56 L144 43" />
+            </svg>
           </div>
         }
       }
     </div>
   </section>
 
-  <section class="feature-showcase">
+  <section id="features" class="feature-showcase">
     <div class="feature-copy">
       <h2>Everything You Need To Build <span>Better Habits</span></h2>
       <p>Powerful tools designed to help you stay consistent, build discipline, track progress, and achieve your goals with clarity.</p>
@@ -244,7 +247,7 @@
       }
     </div>
 
-    <a class="testimonial-cta" routerLink="/register">
+    <a class="testimonial-cta" routerLink="/login">
       <span class="cta-rocket">🚀</span>
       Start Your Habit Journey
       <span aria-hidden="true">→</span>
@@ -260,7 +263,7 @@
       </span>
       <h2 id="cta-title">Ready to Transform Your <span>Habits?</span></h2>
       <p>Build better routines with simple tracking, clear insights, and consistency that compounds into real progress.</p>
-      <a class="cta-button" routerLink="/register">
+      <a class="cta-button" routerLink="/login">
         Start Your Journey Free
         <span aria-hidden="true">&rarr;</span>
       </a>
