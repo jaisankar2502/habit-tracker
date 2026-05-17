@@ -290,6 +290,20 @@ app-register {
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
+.social-actions button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  transform: none;
+}
+
+.auth-error {
+  margin: 10px 0 0;
+  color: #b3261e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 .apple-icon {
   width: 1.05em;
   height: 1.05em;
