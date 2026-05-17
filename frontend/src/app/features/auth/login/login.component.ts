@@ -50,6 +50,11 @@ export class LoginComponent {
     private readonly router: Router
   ) {}
 
+  protected navigateToDashboard(): void {
+    this.authService.login('ui-preview-token');
+    void this.router.navigateByUrl('/dashboard');
+  }
+
   protected signInWithGoogle(): void {
     this.googleError.set('');
 
@@ -90,7 +95,7 @@ export class LoginComponent {
     }
 
     this.authService.login(response.access_token);
-    void this.router.navigateByUrl('/');
+    void this.router.navigateByUrl('/dashboard');
   }
 
   private loadGoogleIdentityScript(): Promise<void> {
